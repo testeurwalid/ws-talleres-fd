@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{texts.get('hero_sub','')}">
+<title>{nom} — {niche.replace('_',' ').title()}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={fh.replace(' ','+')}:wght@{fhw}&family={fb.replace(' ','+')}:wght@{fbw}&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='{acc}' rx='20'/><text y='.9em' font-size='55' x='50%' text-anchor='middle' dy='.1em' fill='white' font-family='serif' font-weight='900'>{inits[0] if inits else 'W'}</text></svg>">
+<style>{css}</style>
+</head>
+<body>
+<div id="ldr" class="ldr"><div class="ldr-brand">{inits}</div><div class="ldr-track"><div class="ldr-fill"></div></div></div>
+<nav class="nav" id="nav">
+  <div class="nav-logo">{nom.split()[0]}</div>
+  <div class="nav-links"><a href="#services">Services</a><a href="#about">À propos</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  <a href="{wa}" target="_blank" class="btn btn-p" style="font-size:.82rem;padding:10px 20px">{texts.get('cta','Contact')}</a>
+</nav>
+{body}
+{footer}
+<div class="wa-w"><div class="wa-p"></div><a href="{wa}" target="_blank" class="wa-b" title="WhatsApp">💬</a></div>
+<script>
+window.addEventListener('scroll',function(){{document.getElementById('nav').classList.toggle('on',scrollY>60);}});
+setTimeout(function(){{var l=document.getElementById('ldr');if(l){{l.style.opacity='0';setTimeout(function(){{l.remove();}},500);}}}},1600);
+var obs=new IntersectionObserver(function(en){{en.forEach(function(e){{if(e.isIntersecting){{var t=e.target;t.classList.add('rvd');if(t.classList.contains('rvl'))t.classList.add('rvld');if(t.classList.contains('rvr'))t.classList.add('rvrd');}}}});}},{{threshold:.12}});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(function(el){{obs.observe(el);}});
+</script>
+</body></html>
